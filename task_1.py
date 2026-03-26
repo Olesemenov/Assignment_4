@@ -1,8 +1,8 @@
 def evaluate_polynomial(poly_dict, x):
-    sum = 0
+    poly_value = 0
     for degree, coefficient in poly_dict.items():
-        sum += coefficient*(x**degree)
-    return sum
+        poly_value += coefficient*(x**degree)
+    return poly_value
 def user_poly():
     poly_dict = {}
     while True:
@@ -17,7 +17,7 @@ def user_poly():
             print("Please enter a valid choice")
     return poly_dict
 my_poly = {0: -10, 2: 3, 4: 1}
-print(evaluate_polynomial(my_poly, 2), evaluate_polynomial(my_poly, -1.5))
+print(f'result for my_poly {evaluate_polynomial(my_poly, 2)}, {evaluate_polynomial(my_poly, -1.5)}')
 polynomial_dict = user_poly()
 x_value = float(input("Enter x value: "))
 result = evaluate_polynomial(polynomial_dict, x_value)
